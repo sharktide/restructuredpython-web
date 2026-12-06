@@ -1,136 +1,15 @@
-<!-- Copyright 2025 Rihaan Meher
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License. -->
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>reStructuredPython</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/default.min.css">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <nav class="navbar">
-        <a href="/"><div class="logo">reStructuredPython</div></a>
-
-        <button class="hamburger" aria-label="Toggle menu">
-          &#9776;
-        </button>
-
-        <ul class="nav-links">
-            <li><a href="/playground">Playground</a></li>
-            <li><a href="#github">Open Source</a></li>
-            <li><a href="#features">Features</a></li>
-            <li><a href="https://restructuredpython.readthedocs.io">Docs</a></li>
-            <li><a href="#download">Download</a></li>
-            <li><a href="#community">Community</a></li>
-        </ul>
-    </nav>
-
-    <div id="install-dialog" class="dialog">
-        <div class="dialog-content">
-            <h3>🐍 Install via PIP</h3>
-            <p>Run this command in your terminal:</p>
-            <div class="copy-container" id="copy-container">
-                <span id="install-command">pip install restructuredpython</span>
-                <button onclick="copyCommand()" class="copy-btn">📋 Copy</button>
-            </div>
-            <br>
-            <button onclick="closeDialog()" class="close-btn">Close</button>
-        </div>
-    </div>
-
-  <section class="hero">
-    <div class="hero-left">
-      <h1>reStructuredPython</h1>
-      <p>A modern superset of Python with structure, speed, and clarity that can either run directly or compile into standard python.</p>
-      <div class="download-counter">
-          Downloads: <span id="counter">0</span>
-          <p></p>
-      </div>
-      <div class="hero-buttons">
-        <a href="#download">Install</a>
-        <a href="https://restructuredpython.readthedocs.io" target="_blank">Read the Docs</a>
-        <a href="/playground" target="_blank">Try it online --></a>
-      </div>
-    </div>
-    <div class="hero-right" id="hero-right">
-      <pre class="reveal"><code class="reStructuredPython reveal">
-#hello.repy
-name = "sharktide"
-def say_hello(name) {
-    print("reStructuredPython is Awesome!")
-    return name
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="An open-source source-to-source compiler with brace blocks, pipelines and reusable headers."><title>reStructuredPython — Structured Python, familiar runtime</title><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/styles.css"><script defer src="/script.js"></script></head><body><header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">reStructuredPython</a><div class="nav-links"><a href="/#features">Language</a><a href="/playground/">Playground</a><a href="https://restructuredpython.readthedocs.io">Docs</a><a href="https://github.com/sharktide/restructuredpython">GitHub</a></div></nav></header><main><section class="wrap hero"><div><p class="eyebrow">An open-source Python transpiler</p><h1>Python, with a little more structure.</h1><p class="lead">Write familiar Python with optional brace blocks, readable function pipelines and reusable headers. Compile to ordinary Python or run a REPY script directly.</p><div class="actions"><a class="button primary" href="#install">Get started</a><a class="button" href="/playground/">Try the playground</a></div></div><div class="example"><div class="code-head"><span>hello.repy</span><span>Source</span></div><pre><code>def greet(name) {
+    return f"Hello, {name}! 👋"
 }
-def say_bye(name) {
-  print(f'Bye {name}')
-}
-name |> say_hello |> say_bye
-      </code></pre>
-    </div>
-  </section>
 
-  <section class="features" id="features">
-    <div class="feature-card">
-      <h3>Compatibility</h3>
-      <p>Fully compatible with existing Python libraries and tools.</p>
-    </div>
-    <div class="feature-card">
-      <h3>Structured Code</h3>
-      <p>Optional curly brackets around control loops similar to JavaScript for enhanced readability</p>
-    </div>
-    <div class="feature-card">
-      <h3>Performance</h3>
-      <p>Takes little storage up on the device and takes less than 2 seconds to compile</p>
-    </div>
-  </section>
-  <section class="download" id="github">
-    <h2>Always open source</h2>
-    <p>Check out our code at the official repositories:</p>
-    <br>
-    <div>
-        <a href="https://github.com/sharktide/restructuredpython">
-            <img src="https://readme-stats-fast.vercel.app/api/pin/?username=sharktide&repo=restructuredpython&show_owner=true" class="repo-image">
-        </a>
-        <a href="https://github.com/sharktide/repython-vs">
-            <img src="https://readme-stats-fast.vercel.app/api/pin/?username=sharktide&repo=repython-vs&show_owner=true" class="repo-image">
-        </a>
-                <a href="https://github.com/sharktide/restructuredpython-web">
-            <img src="https://readme-stats-fast.vercel.app/api/pin/?username=sharktide&repo=restructuredpython-web&show_owner=true" class="repo-image">
-        </a>
-    </div>
-  </section>
-  <section class="white" id="live">
-    <h1>Try an online version of restructuredpython online in your browser now with the playground.</h1>
-    <br>
-    <button onclick="window.open('/playground')">Try it now! --></button>
-  </section>
-  <section class="download" id="download">
-    <h2>Download reStructuredPython</h2>
-    <br>
-    <div>
-      <button onclick="openDialog()">Install via PIP</button>
-    </div>
-    <div style="padding: 10px;">
-      <button onclick="window.location.href='https://github.com/sharktide/restructuredpython/releases'">Other Downloads and versions</button>
-    </div>
-  </section>
-  <script src="script.js" defer></script>
-  <script data-goatcounter="https://sharktide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+name = input("Your name: ")
+name |&gt; str.strip |&gt; greet |&gt; print</code></pre><div class="code-head"><span>hello.py</span><span>Generated Python</span></div><pre><code>def greet(name):
+    return f"Hello, {name}! 👋"
 
-</body>
-</html>
+name = input("Your name: ")
+print(greet(str.strip(name)))</code></pre></div></section>
+<section class="wrap section" id="features"><h2>Extend Python, not its runtime.</h2><div class="features"><article><h3>Brace blocks</h3><p>Optional braces make block boundaries explicit while retaining Python indentation.</p></article><article><h3>Function pipelines</h3><p>Use <code>|&gt;</code> to express a sequence of transformations without deeply nested calls.</p></article><article><h3>Reusable headers</h3><p>Include shared definitions from REPY and header files.</p></article></div></section>
+<section class="wrap section install" id="install"><div><h2>Start in your terminal.</h2><p>Install the published compiler from PyPI. Python 3.11 or newer is required by the current package; see its release notes for compatibility details.</p><div class="actions"><a class="button" href="https://pypi.org/project/restructuredpython/">PyPI releases</a><a class="button" href="https://marketplace.visualstudio.com/items?itemName=RihaanMeher.restructuredpython">VS Code extension</a></div></div><div class="example"><div class="code-head"><span>Terminal</span><button type="button" id="copy-install">Copy install command</button></div><pre><code id="install-command">python -m pip install restructuredpython</code></pre><pre><code>repy hello.repy
+repycl hello.repy</code></pre><p id="copy-status" role="status"></p></div></section>
+<section class="wrap section release"><h2>Compiler development</h2><p>The next compiler update is under review: Unicode reliability, native C scanning, improved diagnostics and safer file handling. It is not a published release. Follow <a href="https://github.com/sharktide/restructuredpython/pull/136">the compiler pull request</a> for compatibility and testing details.</p></section></main><footer class="wrap footer"><span>reStructuredPython · Apache-2.0</span><a href="https://github.com/sharktide/restructuredpython-web">Website source</a></footer></body></html>
