@@ -41,7 +41,7 @@ h2 { font-size: clamp(1.65rem,3vw,2.3rem); font-weight: 660; letter-spacing: -.0
 h3 { font-size: 1.1rem; font-weight: 660; letter-spacing: -.015em; }
 .lead { color: var(--muted); font-size: 1.15rem; line-height: 1.6; }
 .hero { display: grid; grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); align-items: center; gap: clamp(36px,5vw,72px); padding: 82px 0 66px; }
-.hero h1 { font-size: clamp(2.65rem,5vw,4.35rem); max-width: 13ch; margin: 0 0 23px; }
+.hero h1 { font-size: clamp(2rem,3.6vw,3.25rem); max-width: none; overflow-wrap: anywhere; margin: 0 0 23px; }
 .hero .lead { max-width: 41ch; font-size: 1.16rem; }
 .release-link { font-size: 14px; margin-bottom: 22px; }
 .release-link a { color: var(--accent); font-weight: 620; text-decoration: none; }
@@ -127,7 +127,7 @@ pre,code { font-family: var(--mono); }
   .nav-links { width: 100%; gap: 8px 20px; }
   .nav-links a { padding: 7px 0 9px; }
   .hero { grid-template-columns: minmax(0,1fr); gap: 34px; padding: 48px 0; }
-  .hero h1 { max-width: 18ch; }
+  .hero h1 { max-width: none; }
   .language-section,.compiler-section { grid-template-columns: minmax(0,1fr); gap: 25px; }
   .reference-layout { gap: 30px; }
 }
