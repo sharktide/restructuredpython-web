@@ -7,45 +7,50 @@
   <meta name="description" content="reStructuredPython is an open-source compiler for Python with optional syntax extensions, optimization passes and compiler tools.">
   <title>reStructuredPython — Python compiler and language extensions</title>
   <link rel="icon" href="./icon.png">
-  <link rel="stylesheet" href="./styles.css?v=3.0.1">
+  <link rel="stylesheet" href="./styles.css?v=3.0.2">
   <script defer src="./script.js"></script>
 </head>
 <body class="homepage">
   <header class="site-header">
     <nav class="wrap nav" aria-label="Main navigation">
-      <a class="brand" href="./index.html"><img src="./icon.png" alt="" width="30" height="30">reStructuredPython</a>
+      <a class="brand" href="./index.html"><img src="./icon.png" alt="" width="30" height="30"><span>reStructuredPython</span></a>
       <div class="nav-links"><a href="./index.html" aria-current="page">Home</a><a href="./language.html">Language</a><a href="./compiler.html">Compiler</a><a href="./plugins.html">Plugins</a><a href="./playground/">Playground</a><a href="https://restructuredpython.readthedocs.io/en/latest/">Docs</a><a href="https://github.com/sharktide/restructuredpython">GitHub ↗</a></div>
     </nav>
   </header>
   <main id="main" class="wrap">
     <section class="hero">
       <div class="hero-copy">
-        <h1>reStructuredPython</h1>
-        <p class="lead">A source-to-source compiler for Python, with optional language extensions and an extensible compiler toolchain.</p>
-        <p class="version-note">Version 3.0 is in release preparation. <a href="https://github.com/sharktide/restructuredpython/releases">Published releases ↗</a></p><p class="intro">Write regular Python or use brace blocks, function pipelines, reusable headers and opt-in optimizations. The default target produces ordinary Python.</p>
-        <div class="actions"><a class="button primary" href="#install">Install REPY</a><a class="button" href="https://restructuredpython.readthedocs.io">Read the documentation ↗</a></div>
-        <p class="project-meta">Apache-2.0 · Python 3.11+ <span>·</span> <a href="https://github.com/sharktide/restructuredpython/releases">Release history</a></p>
+        <p class="release-link"><a href="https://github.com/sharktide/restructuredpython/releases">Release notes <span>↗</span></a></p>
+        <h1>Python, with a little more language.</h1>
+        <p class="lead">reStructuredPython is a Python-compatible source compiler with optional syntax, explicit optimizations and extensible compilation targets.</p>
+        <div class="actions"><a class="button primary" href="#install">Get started <span>→</span></a><a class="button secondary" href="./playground/">Try the playground</a></div>
+        <div class="hero-install"><code>pip install restructuredpython</code><a href="#install">Installation guide ↗</a></div>
       </div>
       <div class="example hero-example">
-        <div class="code-head"><span>pipeline.repy</span><span>REPY</span></div>
-        <pre><code><span class="syntax-key">def</span> <span class="syntax-fn">normalize</span>(name) {
+        <div class="code-head"><span>main.repy</span><span>REPY</span></div>
+        <pre><code><span class="syntax-comment"># Compile-time constants</span>
+<span class="syntax-key">constexpr</span> capacity(workers, batch) = workers * batch
+<span class="syntax-key">const</span> LIMIT = capacity(8, 128)
+
+<span class="syntax-key">def</span> <span class="syntax-fn">normalize</span>(name) {
     <span class="syntax-key">return</span> name.strip().lower()
 }
 
 names = [<span class="syntax-str">" Ada "</span>, <span class="syntax-str">" GRACE "</span>]
-result = names |&gt; map(normalize, ?) |&gt; list</code></pre>
-        <div class="code-head generated-head"><span>pipeline.py</span><span>Python target</span></div>
-        <pre><code><span class="syntax-key">def</span> <span class="syntax-fn">normalize</span>(name):
+result = names <span class="syntax-op">|&gt;</span> map(normalize, ?) <span class="syntax-op">|&gt;</span> list</code></pre>
+        <div class="code-head generated-head"><span>main.py</span><span>Python output</span></div>
+        <pre><code>LIMIT = 1024
+
+<span class="syntax-key">def</span> <span class="syntax-fn">normalize</span>(name):
     <span class="syntax-key">return</span> name.strip().lower()
 
 names = [<span class="syntax-str">" Ada "</span>, <span class="syntax-str">" GRACE "</span>]
 result = list(map(normalize, names))</code></pre>
       </div>
     </section>
-
-    <nav class="page-directory" aria-label="Explore the website"><a href="./language.html"><strong>Language</strong><span>Syntax and examples</span></a><a href="./compiler.html"><strong>Compiler</strong><span>Optimization and tooling</span></a><a href="./plugins.html"><strong>Plugins</strong><span>Targets and SDK</span></a><a href="./playground/"><strong>Playground</strong><span>Try the compiler</span></a></nav>
+    <div class="project-strip"><span>Python 3.11+</span><span>Apache-2.0</span><span>Python output by default</span><a href="https://github.com/sharktide/restructuredpython">Open source on GitHub ↗</a></div>
     <section class="section language-section" id="features">
-      <div class="section-intro"><h2>Language extensions</h2><p>Optional syntax. Familiar Python semantics.</p><a href="https://restructuredpython.readthedocs.io/en/latest/reference/Syntax_Guide.html">Syntax reference ↗</a><p><a href="./language.html">Explore language features →</a></p></div>
+      <div class="section-intro"><h2>Language extensions</h2><p>Add syntax where it helps, and keep regular Python everywhere else.</p><a class="text-link" href="./language.html">Language guide →</a></div>
       <div class="language-examples">
         <article class="language-row">
           <div><h3>Function pipelines</h3><p>Pass a result through a sequence of functions. Use <code>?</code> to select the argument position.</p></div>
@@ -68,17 +73,17 @@ result = transform(data)</code></pre>
     </section>
 
     <section class="section compiler-section" id="compiler">
-      <div class="section-intro"><h2>Compiler tools</h2><p>Inspect, compile and profile your programs locally.</p><a href="https://restructuredpython.readthedocs.io/en/latest/reference/">Compiler reference ↗</a><p><a href="./compiler.html">Explore the compiler →</a></p></div>
+      <div class="section-intro"><h2>Compiler tools</h2><p>Inspect, compile and profile your programs locally.</p><a class="text-link" href="./compiler.html">Compiler guide →</a></div>
       <div class="tool-list">
         <article><h3>Compilation</h3><p>Validate or translate source files and projects, with an optional native C scanner.</p><code>repy main.repy --check</code></article>
         <article><h3>Optimization</h3><p>Opt-in AST optimization and guarded native specialization. Runtime gains depend on the workload.</p><code>repy main.repy -O2</code></article>
         <article><h3>Inspection and profiling</h3><p>Examine compiler behavior and measure costs before choosing optimizations.</p><code>repy-inspect --help</code></article>
-        <article><h3>Compiler plugins</h3><p>Explicitly select installed compilation targets using the versioned plugin API. Available in the current development source; consult release notes for availability. <a href="./plugins.html">Plugin SDK and examples →</a></p><code>repy model.repy --plugin example --target example</code></article>
+        <article><h3>Compiler plugins</h3><p>Build additional compilation targets with the versioned plugin API. <a href="./plugins.html">Plugin SDK →</a></p><code>repy model.repy --plugin example --target example</code></article>
       </div>
     </section>
 
     <section class="section install" id="install">
-      <div id="download"><h2>Installation</h2><p>Install from PyPI using Python 3.11 or newer. See release notes for the features available in the published package.</p>
+      <div id="download"><h2>Installation</h2><p>Install with pip using Python 3.11 or newer. Check release notes for the features available in the published package.</p>
         <div class="install-links"><a href="https://pypi.org/project/restructuredpython/">PyPI package ↗</a><a href="https://marketplace.visualstudio.com/items?itemName=RihaanMeher.restructuredpython">VS Code extension ↗</a><a href="./playground/">Browser playground ↗</a></div>
       </div>
       <div class="example terminal">
