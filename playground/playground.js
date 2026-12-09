@@ -17,7 +17,7 @@ parse.addEventListener("click", async () => {
   parse.disabled = true;
   status.textContent = "Transpiling…";
   try {
-    const response = await fetch("https://sharktide-repy-preview.hf.space/parse/", {
+    const response = await fetch("https://restructuredpython-backend.rihaanmeher.com/parse/", {
       method: "POST", headers: {"Content-Type":"application/json"},
       body: JSON.stringify({code}), signal: controller.signal, credentials: "omit"
     });
