@@ -1,15 +1,98 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://sharktide-repy-preview.hf.space; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="An open-source source-to-source compiler with brace blocks, pipelines and reusable headers."><title>reStructuredPython — Structured Python, familiar runtime</title><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/styles.css"><script defer src="/script.js"></script></head><body><header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">reStructuredPython</a><div class="nav-links"><a href="/#features">Language</a><a href="/playground/">Playground</a><a href="https://restructuredpython.readthedocs.io">Docs</a><a href="https://github.com/sharktide/restructuredpython">GitHub</a></div></nav></header><main><section class="wrap hero"><div><p class="eyebrow">An open-source Python transpiler</p><h1>Python, with a little more structure.</h1><p class="lead">Write familiar Python with optional brace blocks, readable function pipelines and reusable headers. Compile to ordinary Python or run a REPY script directly.</p><div class="actions"><a class="button primary" href="#install">Get started</a><a class="button" href="/playground/">Try the playground</a></div></div><div class="example"><div class="code-head"><span>hello.repy</span><span>Source</span></div><pre><code>def greet(name) {
-    return f"Hello, {name}! 👋"
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="reStructuredPython is an open-source compiler for Python with optional syntax extensions, optimization passes and compiler tools.">
+  <title>reStructuredPython — Python compiler and language extensions</title>
+  <link rel="icon" href="/icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/script.js"></script>
+</head>
+<body class="homepage">
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">reStructuredPython</a>
+      <div class="nav-links">
+        <a href="/#features">Language</a><a href="/#compiler">Compiler</a><a href="/playground/">Playground</a>
+        <a href="https://restructuredpython.readthedocs.io">Docs</a><a href="https://github.com/sharktide/restructuredpython">GitHub ↗</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>reStructuredPython</h1>
+        <p class="lead">A source-to-source compiler for Python, with optional language extensions and an extensible compiler toolchain.</p>
+        <p class="intro">Write regular Python or use brace blocks, function pipelines, reusable headers and opt-in optimizations. The default target produces ordinary Python.</p>
+        <div class="actions"><a class="button primary" href="#install">Install REPY</a><a class="button" href="https://restructuredpython.readthedocs.io">Read the documentation ↗</a></div>
+        <p class="project-meta">Apache-2.0 · Python 3.11+ <span>·</span> <a href="https://github.com/sharktide/restructuredpython/releases">Release history</a></p>
+      </div>
+      <div class="example hero-example">
+        <div class="code-head"><span>pipeline.repy</span><span>REPY</span></div>
+        <pre><code><span class="syntax-key">def</span> <span class="syntax-fn">normalize</span>(name) {
+    <span class="syntax-key">return</span> name.strip().lower()
 }
 
-name = input("Your name: ")
-name |&gt; str.strip |&gt; greet |&gt; print</code></pre><div class="code-head"><span>hello.py</span><span>Generated Python</span></div><pre><code>def greet(name):
-    return f"Hello, {name}! 👋"
+names = [<span class="syntax-str">" Ada "</span>, <span class="syntax-str">" GRACE "</span>]
+result = names |&gt; map(normalize, ?) |&gt; list</code></pre>
+        <div class="code-head generated-head"><span>pipeline.py</span><span>Python target</span></div>
+        <pre><code><span class="syntax-key">def</span> <span class="syntax-fn">normalize</span>(name):
+    <span class="syntax-key">return</span> name.strip().lower()
 
-name = input("Your name: ")
-print(greet(str.strip(name)))</code></pre></div></section>
-<section class="wrap section" id="features"><h2>Extend Python, not its runtime.</h2><div class="features"><article><h3>Brace blocks</h3><p>Optional braces make block boundaries explicit while retaining Python indentation.</p></article><article><h3>Function pipelines</h3><p>Use <code>|&gt;</code> to express a sequence of transformations without deeply nested calls.</p></article><article><h3>Reusable headers</h3><p>Include shared definitions from REPY and header files.</p></article></div></section>
-<section class="wrap section install" id="install"><div id="download"><h2>Start in your terminal.</h2><p>Install the published compiler from PyPI. Python 3.11 or newer is required by the current package; see its release notes for compatibility details.</p><div class="actions"><a class="button" href="https://pypi.org/project/restructuredpython/">PyPI releases</a><a class="button" href="https://marketplace.visualstudio.com/items?itemName=RihaanMeher.restructuredpython">VS Code extension</a></div></div><div class="example"><div class="code-head"><span>Terminal</span><button type="button" id="copy-install">Copy install command</button></div><pre><code id="install-command">python -m pip install restructuredpython</code></pre><pre><code>repy hello.repy
-repycl hello.repy</code></pre><p id="copy-status" role="status"></p></div></section>
-<section class="wrap section release"><h2>Compiler development</h2><p>The next compiler update is under review: Unicode reliability, native C scanning, bounded loop unrolling, improved diagnostics and safer file handling. It is not a published release. Follow <a href="https://github.com/sharktide/restructuredpython/pull/136">the compiler pull request</a> for compatibility and testing details.</p></section></main><footer class="wrap footer"><span>reStructuredPython · Apache-2.0</span><a href="https://github.com/sharktide/restructuredpython-web">Website source</a></footer></body></html>
+names = [<span class="syntax-str">" Ada "</span>, <span class="syntax-str">" GRACE "</span>]
+result = list(map(normalize, names))</code></pre>
+      </div>
+    </section>
+
+    <section class="section language-section" id="features">
+      <div class="section-intro"><h2>Language extensions</h2><p>Optional syntax. Familiar Python semantics.</p><a href="https://restructuredpython.readthedocs.io/en/latest/reference/Syntax_Guide.html">Syntax reference ↗</a></div>
+      <div class="language-examples">
+        <article class="language-row">
+          <div><h3>Function pipelines</h3><p>Pass a result through a sequence of functions. Use <code>?</code> to select the argument position.</p></div>
+          <pre><code>text |&gt; str.strip |&gt; str.lower
+values |&gt; sorted(?, reverse=True)</code></pre>
+        </article>
+        <article class="language-row">
+          <div><h3>Brace blocks</h3><p>Explicit block boundaries with Python indentation.</p></div>
+          <pre><code><span class="syntax-key">if</span> ready {
+    process()
+}</code></pre>
+        </article>
+        <article class="language-row">
+          <div><h3>Reusable headers</h3><p>Include shared declarations from project-local files.</p></div>
+          <pre><code><span class="syntax-key">include</span> <span class="syntax-str">'helpers.cdata'</span>
+
+result = transform(data)</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="section compiler-section" id="compiler">
+      <div class="section-intro"><h2>Compiler tools</h2><p>Inspect, compile and profile your programs locally.</p><a href="https://restructuredpython.readthedocs.io/en/latest/reference/">Compiler reference ↗</a></div>
+      <div class="tool-list">
+        <article><h3>Compilation</h3><p>Validate or translate source files and projects, with an optional native C scanner.</p><code>repy main.repy --check</code></article>
+        <article><h3>Optimization</h3><p>Opt-in AST optimization and guarded native specialization. Runtime gains depend on the workload.</p><code>repy main.repy -O2</code></article>
+        <article><h3>Inspection and profiling</h3><p>Examine compiler behavior and measure costs before choosing optimizations.</p><code>repy-inspect --help</code></article>
+        <article><h3>Compiler plugins</h3><p>Explicitly select installed compilation targets using the versioned plugin API. Available in the current development source; consult release notes for availability.</p><code>repy model.repy --plugin example --target example</code></article>
+      </div>
+    </section>
+
+    <section class="section install" id="install">
+      <div id="download"><h2>Installation</h2><p>Install from PyPI using Python 3.11 or newer. See release notes for the features available in the published package.</p>
+        <div class="install-links"><a href="https://pypi.org/project/restructuredpython/">PyPI package ↗</a><a href="https://marketplace.visualstudio.com/items?itemName=RihaanMeher.restructuredpython">VS Code extension ↗</a><a href="/playground/">Browser playground ↗</a></div>
+      </div>
+      <div class="example terminal">
+        <div class="code-head"><span>Terminal</span><button type="button" id="copy-install">Copy</button></div>
+        <pre><code id="install-command">python -m pip install restructuredpython</code></pre>
+        <pre><code><span class="syntax-comment"># Compile or run a source file</span>
+repy hello.repy
+repycl hello.repy</code></pre>
+        <p id="copy-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>reStructuredPython · Apache-2.0</span><div><a href="https://github.com/sharktide/restructuredpython/issues">Report an issue</a><a href="https://github.com/sharktide/restructuredpython-web">Website source</a></div></footer>
+</body>
+</html>
