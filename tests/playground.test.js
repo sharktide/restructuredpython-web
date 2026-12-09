@@ -20,7 +20,7 @@ function preview(fetch) {
 
 test("sends Unicode source and renders generated code as plain text",async()=>{
     const ui=preview(async(url,init)=>{
-        assert.equal(url,"https://sharktide-repy-preview.hf.space/parse/");
+        assert.equal(url,"https://restructuredpython-backend.rihaanmeher.com/parse/");
         assert.equal(JSON.parse(init.body).code,'print("你好 😀")');
         assert.equal(init.credentials,"omit");
         return {ok:true,json:async()=>({parsed_code:'<script>alert(1)</script> 😀'})};
