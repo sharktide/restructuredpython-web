@@ -14,10 +14,7 @@
   <header class="site-header">
     <nav class="wrap nav" aria-label="Main navigation">
       <a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">reStructuredPython</a>
-      <div class="nav-links">
-        <a href="/#features">Language</a><a href="/#compiler">Compiler</a><a href="/playground/">Playground</a>
-        <a href="https://restructuredpython.readthedocs.io">Docs</a><a href="https://github.com/sharktide/restructuredpython">GitHub ↗</a>
-      </div>
+      <div class="nav-links"><a href="/language.html">Language</a><a href="/compiler.html">Compiler</a><a href="/plugins.html">Plugins</a><a href="/playground/">Playground</a><a href="https://restructuredpython.readthedocs.io/en/latest/">Docs</a><a href="https://github.com/sharktide/restructuredpython">GitHub ↗</a></div>
     </nav>
   </header>
   <main id="main" class="wrap">
@@ -25,7 +22,7 @@
       <div class="hero-copy">
         <h1>reStructuredPython</h1>
         <p class="lead">A source-to-source compiler for Python, with optional language extensions and an extensible compiler toolchain.</p>
-        <p class="intro">Write regular Python or use brace blocks, function pipelines, reusable headers and opt-in optimizations. The default target produces ordinary Python.</p>
+        <p class="version-note">Version 3.0 is in release preparation. <a href="https://github.com/sharktide/restructuredpython/releases">Published releases ↗</a></p><p class="intro">Write regular Python or use brace blocks, function pipelines, reusable headers and opt-in optimizations. The default target produces ordinary Python.</p>
         <div class="actions"><a class="button primary" href="#install">Install REPY</a><a class="button" href="https://restructuredpython.readthedocs.io">Read the documentation ↗</a></div>
         <p class="project-meta">Apache-2.0 · Python 3.11+ <span>·</span> <a href="https://github.com/sharktide/restructuredpython/releases">Release history</a></p>
       </div>
@@ -47,7 +44,7 @@ result = list(map(normalize, names))</code></pre>
     </section>
 
     <section class="section language-section" id="features">
-      <div class="section-intro"><h2>Language extensions</h2><p>Optional syntax. Familiar Python semantics.</p><a href="https://restructuredpython.readthedocs.io/en/latest/reference/Syntax_Guide.html">Syntax reference ↗</a></div>
+      <div class="section-intro"><h2>Language extensions</h2><p>Optional syntax. Familiar Python semantics.</p><a href="https://restructuredpython.readthedocs.io/en/latest/reference/Syntax_Guide.html">Syntax reference ↗</a><p><a href="/language.html">Explore language features →</a></p></div>
       <div class="language-examples">
         <article class="language-row">
           <div><h3>Function pipelines</h3><p>Pass a result through a sequence of functions. Use <code>?</code> to select the argument position.</p></div>
@@ -70,12 +67,12 @@ result = transform(data)</code></pre>
     </section>
 
     <section class="section compiler-section" id="compiler">
-      <div class="section-intro"><h2>Compiler tools</h2><p>Inspect, compile and profile your programs locally.</p><a href="https://restructuredpython.readthedocs.io/en/latest/reference/">Compiler reference ↗</a></div>
+      <div class="section-intro"><h2>Compiler tools</h2><p>Inspect, compile and profile your programs locally.</p><a href="https://restructuredpython.readthedocs.io/en/latest/reference/">Compiler reference ↗</a><p><a href="/compiler.html">Explore the compiler →</a></p></div>
       <div class="tool-list">
         <article><h3>Compilation</h3><p>Validate or translate source files and projects, with an optional native C scanner.</p><code>repy main.repy --check</code></article>
         <article><h3>Optimization</h3><p>Opt-in AST optimization and guarded native specialization. Runtime gains depend on the workload.</p><code>repy main.repy -O2</code></article>
         <article><h3>Inspection and profiling</h3><p>Examine compiler behavior and measure costs before choosing optimizations.</p><code>repy-inspect --help</code></article>
-        <article><h3>Compiler plugins</h3><p>Explicitly select installed compilation targets using the versioned plugin API. Available in the current development source; consult release notes for availability.</p><code>repy model.repy --plugin example --target example</code></article>
+        <article><h3>Compiler plugins</h3><p>Explicitly select installed compilation targets using the versioned plugin API. Available in the current development source; consult release notes for availability. <a href="/plugins.html">Plugin SDK and examples →</a></p><code>repy model.repy --plugin example --target example</code></article>
       </div>
     </section>
 

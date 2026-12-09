@@ -59,3 +59,27 @@ body { font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-s
   .language-row,.tool-list { grid-template-columns: 1fr; gap: 16px; }
   .example pre { padding: 14px; font-size: 12px; }
 }
+
+.version-note { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+.reference-heading { padding: 54px 0 35px; border-bottom: 1px solid var(--line); }
+.reference-heading h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-top: 16px; }
+.reference-heading .lead { max-width: 70ch; }
+.back-link { color: var(--muted); font-size: 13px; text-decoration: none; }
+.reference-layout { display: grid; grid-template-columns: 210px minmax(0, 760px); gap: 56px; padding: 36px 0 70px; align-items: start; }
+.reference-layout aside { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.reference-layout aside p { font-weight: 650; color: var(--text); margin-bottom: 4px; }
+.reference-layout aside a { color: var(--muted); text-decoration: none; }
+.reference-layout aside a:hover, .nav-links a[aria-current="page"] { color: var(--text); }
+.reference-section { padding: 0 0 30px; margin-bottom: 30px; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
+.reference-section:last-child { border-bottom: 0; margin-bottom: 0; }
+.reference-section h2 { font-size: 1.65rem; }
+.reference-section p { color: var(--muted); }
+.reference-section .example { margin: 16px 0; }
+.pipeline-strip { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--accent); font-size: 13px; }
+.pipeline-strip span:nth-child(odd) { border: 1px solid var(--line); padding: 8px 12px; border-radius: 4px; color: var(--text); }
+@media(max-width: 760px) {
+  .reference-layout { grid-template-columns: 1fr; gap: 30px; }
+  .reference-layout aside { position: static; flex-direction: row; flex-wrap: wrap; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .reference-layout aside p { width: 100%; }
+  .reference-heading { padding-top: 35px; }
+}

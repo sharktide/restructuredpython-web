@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Python syntax with explicit, optional extensions."><title>Language — reStructuredPython</title><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/styles.css"></head>
+<body class="reference-page"><header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">reStructuredPython</a><div class="nav-links"><a href="/language.html" aria-current="page">Language</a><a href="/compiler.html">Compiler</a><a href="/plugins.html">Plugins</a><a href="/playground/">Playground</a><a href="https://restructuredpython.readthedocs.io/en/latest/">Docs</a><a href="https://github.com/sharktide/restructuredpython">GitHub ↗</a></div></nav></header>
+<main class="wrap"><div class="reference-heading"><a class="back-link" href="/">reStructuredPython</a><h1>Language</h1><p class="lead">Python syntax with explicit, optional extensions.</p><p class="version-note">Examples describe the 3.0 compiler source. Check the <a href="https://github.com/sharktide/restructuredpython/releases">published release</a> before using new features.</p></div><div class="reference-layout"><aside aria-label="On this page"><p>On this page</p><a href="#pipelines">Pipelines</a><a href="#blocks">Brace blocks</a><a href="#conditions">Conditional syntax</a><a href="#constants">Compile-time constants</a><a href="#headers">Headers and modules</a></aside><article class="reference-content"><section class="reference-section" id="pipelines"><h2>Pipelines</h2><p>Place a value in a function call with the pipeline placeholder, or pass it as the default argument.</p><div class="example"><div class="code-head">REPY</div><pre><code>names = [" Ada ", " Grace "]
+clean = names |&gt; map(str.strip, ?) |&gt; list
+ordered = clean |&gt; sorted(?, reverse=True)</code></pre></div><div class="example"><div class="code-head">Generated Python</div><pre><code>clean = list(map(str.strip, names))
+ordered = sorted(clean, reverse=True)</code></pre></div></section>
+<section class="reference-section" id="blocks"><h2>Brace blocks</h2><p>Braces mark block boundaries. Indentation still follows Python's rules.</p><div class="example"><div class="code-head">REPY</div><pre><code>def label(value) {
+    if value {
+        return str(value)
+    }
+    return "empty"
+}</code></pre></div></section>
+<section class="reference-section" id="conditions"><h2>Conditional syntax</h2><p>Unless negates the condition. None-only assignment preserves false, zero and empty values.</p><div class="example"><div class="code-head">REPY</div><pre><code>timeout = None
+timeout ??= 30
+unless timeout &gt; 0 {
+    raise ValueError("Invalid timeout")
+}</code></pre></div></section>
+<section class="reference-section" id="constants"><h2>Compile-time constants</h2><p>Bounded immutable values can be computed during transpilation. Ordinary runtime assignment remains possible.</p><div class="example"><div class="code-head">REPY</div><pre><code>constexpr capacity(workers, batch) = workers * batch
+const MAX_ITEMS = capacity(8, 128)
+const DEFAULTS = ("text", MAX_ITEMS, (True, None))</code></pre></div></section>
+<section class="reference-section" id="headers"><h2>Headers and modules</h2><p>Includes resolve within the configured project root. Standard Python imports continue to work.</p><div class="example"><div class="code-head">main.repy</div><pre><code>include 'helpers.cdata'
+import json
+result = transform(data)</code></pre></div><p><a href="https://restructuredpython.readthedocs.io/en/latest/reference/Syntax_Guide.html">Full syntax guide ↗</a></p></section></article></div></main><footer class="wrap footer"><span>reStructuredPython · Apache-2.0</span><div><a href="https://github.com/sharktide/restructuredpython/issues">Report an issue</a><a href="https://restructuredpython.readthedocs.io/en/latest/">Full reference</a></div></footer></body></html>
