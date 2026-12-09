@@ -6,15 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="reStructuredPython is an open-source compiler for Python with optional syntax extensions, optimization passes and compiler tools.">
   <title>reStructuredPython — Python compiler and language extensions</title>
-  <link rel="icon" href="/icon.png">
-  <link rel="stylesheet" href="/styles.css">
-  <script defer src="/script.js"></script>
+  <link rel="icon" href="./icon.png">
+  <link rel="stylesheet" href="./styles.css?v=3.0.1">
+  <script defer src="./script.js"></script>
 </head>
 <body class="homepage">
   <header class="site-header">
     <nav class="wrap nav" aria-label="Main navigation">
-      <a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">reStructuredPython</a>
-      <div class="nav-links"><a href="/language.html">Language</a><a href="/compiler.html">Compiler</a><a href="/plugins.html">Plugins</a><a href="/playground/">Playground</a><a href="https://restructuredpython.readthedocs.io/en/latest/">Docs</a><a href="https://github.com/sharktide/restructuredpython">GitHub ↗</a></div>
+      <a class="brand" href="./index.html"><img src="./icon.png" alt="" width="30" height="30">reStructuredPython</a>
+      <div class="nav-links"><a href="./index.html" aria-current="page">Home</a><a href="./language.html">Language</a><a href="./compiler.html">Compiler</a><a href="./plugins.html">Plugins</a><a href="./playground/">Playground</a><a href="https://restructuredpython.readthedocs.io/en/latest/">Docs</a><a href="https://github.com/sharktide/restructuredpython">GitHub ↗</a></div>
     </nav>
   </header>
   <main id="main" class="wrap">
@@ -43,8 +43,9 @@ result = list(map(normalize, names))</code></pre>
       </div>
     </section>
 
+    <nav class="page-directory" aria-label="Explore the website"><a href="./language.html"><strong>Language</strong><span>Syntax and examples</span></a><a href="./compiler.html"><strong>Compiler</strong><span>Optimization and tooling</span></a><a href="./plugins.html"><strong>Plugins</strong><span>Targets and SDK</span></a><a href="./playground/"><strong>Playground</strong><span>Try the compiler</span></a></nav>
     <section class="section language-section" id="features">
-      <div class="section-intro"><h2>Language extensions</h2><p>Optional syntax. Familiar Python semantics.</p><a href="https://restructuredpython.readthedocs.io/en/latest/reference/Syntax_Guide.html">Syntax reference ↗</a><p><a href="/language.html">Explore language features →</a></p></div>
+      <div class="section-intro"><h2>Language extensions</h2><p>Optional syntax. Familiar Python semantics.</p><a href="https://restructuredpython.readthedocs.io/en/latest/reference/Syntax_Guide.html">Syntax reference ↗</a><p><a href="./language.html">Explore language features →</a></p></div>
       <div class="language-examples">
         <article class="language-row">
           <div><h3>Function pipelines</h3><p>Pass a result through a sequence of functions. Use <code>?</code> to select the argument position.</p></div>
@@ -67,18 +68,18 @@ result = transform(data)</code></pre>
     </section>
 
     <section class="section compiler-section" id="compiler">
-      <div class="section-intro"><h2>Compiler tools</h2><p>Inspect, compile and profile your programs locally.</p><a href="https://restructuredpython.readthedocs.io/en/latest/reference/">Compiler reference ↗</a><p><a href="/compiler.html">Explore the compiler →</a></p></div>
+      <div class="section-intro"><h2>Compiler tools</h2><p>Inspect, compile and profile your programs locally.</p><a href="https://restructuredpython.readthedocs.io/en/latest/reference/">Compiler reference ↗</a><p><a href="./compiler.html">Explore the compiler →</a></p></div>
       <div class="tool-list">
         <article><h3>Compilation</h3><p>Validate or translate source files and projects, with an optional native C scanner.</p><code>repy main.repy --check</code></article>
         <article><h3>Optimization</h3><p>Opt-in AST optimization and guarded native specialization. Runtime gains depend on the workload.</p><code>repy main.repy -O2</code></article>
         <article><h3>Inspection and profiling</h3><p>Examine compiler behavior and measure costs before choosing optimizations.</p><code>repy-inspect --help</code></article>
-        <article><h3>Compiler plugins</h3><p>Explicitly select installed compilation targets using the versioned plugin API. Available in the current development source; consult release notes for availability. <a href="/plugins.html">Plugin SDK and examples →</a></p><code>repy model.repy --plugin example --target example</code></article>
+        <article><h3>Compiler plugins</h3><p>Explicitly select installed compilation targets using the versioned plugin API. Available in the current development source; consult release notes for availability. <a href="./plugins.html">Plugin SDK and examples →</a></p><code>repy model.repy --plugin example --target example</code></article>
       </div>
     </section>
 
     <section class="section install" id="install">
       <div id="download"><h2>Installation</h2><p>Install from PyPI using Python 3.11 or newer. See release notes for the features available in the published package.</p>
-        <div class="install-links"><a href="https://pypi.org/project/restructuredpython/">PyPI package ↗</a><a href="https://marketplace.visualstudio.com/items?itemName=RihaanMeher.restructuredpython">VS Code extension ↗</a><a href="/playground/">Browser playground ↗</a></div>
+        <div class="install-links"><a href="https://pypi.org/project/restructuredpython/">PyPI package ↗</a><a href="https://marketplace.visualstudio.com/items?itemName=RihaanMeher.restructuredpython">VS Code extension ↗</a><a href="./playground/">Browser playground ↗</a></div>
       </div>
       <div class="example terminal">
         <div class="code-head"><span>Terminal</span><button type="button" id="copy-install">Copy</button></div>
@@ -90,6 +91,6 @@ repycl hello.repy</code></pre>
       </div>
     </section>
   </main>
-  <footer class="wrap footer"><span>reStructuredPython · Apache-2.0</span><div><a href="https://github.com/sharktide/restructuredpython/issues">Report an issue</a><a href="https://github.com/sharktide/restructuredpython-web">Website source</a></div></footer>
+  <footer class="wrap footer"><nav class="footer-nav" aria-label="Explore reStructuredPython"><a href="./language.html">Language</a><a href="./compiler.html">Compiler</a><a href="./plugins.html">Plugins</a><a href="./playground/">Playground</a></nav><span>reStructuredPython · Apache-2.0</span><div><a href="https://github.com/sharktide/restructuredpython/issues">Report an issue</a><a href="https://github.com/sharktide/restructuredpython-web">Website source</a></div></footer>
 </body>
 </html>
